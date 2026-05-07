@@ -1,4 +1,4 @@
-# 🎮 VaporPass - LVM Systems
+# 🎮 VaporPass
 
 Plataforma de assinatura e distribuição de jogos digitais, desenvolvida com arquitetura MVC em Java. 
 
