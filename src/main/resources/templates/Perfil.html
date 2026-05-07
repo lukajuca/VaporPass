@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>VaporPass - Meu Perfil</title>
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <style>
+        .perfil-box { background-color: #1e1e1e; padding: 30px; border-radius: 8px; margin-top: 20px; }
+        .info-row { margin-bottom: 15px; font-size: 1.1em; }
+        .info-label { color: #888; font-size: 0.9em; display: block; margin-bottom: 5px; }
+        .upgrade-banner { background-color: rgba(0, 230, 118, 0.1); border: 1px solid #00e676; padding: 20px; border-radius: 8px; margin-top: 30px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><h2><a th:href="@{/home}">VAPORPASS</a></h2></div>
+    <!--<div class="header-actions">
+        <a th:href="@{/home}" class="btn-perfil">Voltar ao Catálogo</a>
+    </div> -->
+</header>
+
+<div class="container">
+    <h2>Meu Perfil</h2>
+
+    <div class="perfil-box">
+        <div class="info-row">
+            <span class="info-label">Nome:</span>
+            <span th:text="${usuario.nome}">Lucas</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">E-mail:</span>
+            <span th:text="${usuario.email}">email@teste.com</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Nível da Conta:</span>
+            <span class="badge" th:text="${usuario.role}">CLIENT</span>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid #333;">
+            <img th:src="${usuario.urlAvatar != null and !usuario.urlAvatar.isEmpty()} ? ${usuario.urlAvatar} : 'https://i.imgur.com/7aV7d2x.png'" class="avatar-circle" style="width: 120px; height: 120px; margin-bottom: 15px;">
+
+            <form th:action="@{/usuarios/atualizar-avatar}" method="post" style="display: flex; gap: 10px; max-width: 450px; margin: 0 auto;">
+                <input type="text" name="urlAvatar" placeholder="Cole a URL da nova imagem" style="margin-bottom: 0;" th:value="${usuario.urlAvatar}" required>
+                <button type="submit" style="width: auto; padding: 12px 25px;">Atualizar Foto</button>
+            </form>
+        </div>
+
+        <div class="upgrade-banner" th:if="${usuario.role.name() == 'CLIENT'}">
+            <h3>Quer publicar seus próprios jogos?</h3>
+            <p style="color: #aaa; margin-bottom: 20px;">Torne-se um desenvolvedor parceiro da VaporPass agora mesmo.</p>
+            <form th:action="@{/usuarios/tornar-desenvolvedor}" method="post">
+                <button type="submit">Quero ser Desenvolvedor!</button>
+            </form>
+        </div>
+        <br>
+        <div class="upgrade-banner" th:if="${usuario.role.name() == 'DEVELOPER' or usuario.role.name() == 'ADMIN'}">
+            <h3>Área do Desenvolvedor</h3>
+            <p style="color: #aaa; margin-bottom: 20px;">Sua conta está habilitada para publicar novos títulos na loja.</p>
+            <a th:href="@{/jogos/cadastro}">
+                <button type="button" style="background-color: #3f51b5; color: white;">Publicar Novo Jogo</button>
+            </a>
+        </div>
+        <br>
+        <div class="upgrade-banner" th:if="${usuario.role.name() == 'ADMIN'}" style="border-color: #ff9800; background-color: rgba(255, 152, 0, 0.1); margin-top: 20px;">
+            <h3 style="color: #ff9800; margin-top: 0;">Painel de Administração</h3>
+            <p style="color: #aaa; margin-bottom: 20px;">Gerencie as ofertas e pacotes comerciais da plataforma.</p>
+
+            <a th:href="@{/planos/cadastro}">
+                <button type="button" style="background-color: #ff9800; color: #121212;">Cadastrar Novo Plano</button>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

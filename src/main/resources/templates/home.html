@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>VaporPass - Catálogo</title>
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+<body>
+
+<header>
+    <div class="logo"><h2><a th:href="@{/home}">VAPORPASS</a></h2></div>
+
+    <div class="user-menu" onclick="toggleDropdown()" th:if="${session.usuarioLogado != null}">
+        <div class="user-info-header">
+            <div class="user-text-info">
+                <div class="user-nickname" th:text="${session.usuarioLogado.nickname}">Nickname</div>
+                <div class="user-plan" th:text="${nomePlanoAtual}">Sem Plano Ativo</div>
+            </div>
+            <img th:src="${session.usuarioLogado.urlAvatar != null and !session.usuarioLogado.urlAvatar.isEmpty()} ? ${session.usuarioLogado.urlAvatar} : 'https://i.imgur.com/7aV7d2x.png'" class="avatar-circle">
+        </div>
+
+        <div id="dropdownMenu" class="dropdown-content">
+            <a th:href="@{/assinaturas/nova}">Assinar Plano</a>
+            <a th:href="@{/usuarios/perfil}">Meu Perfil</a>
+            <a th:href="@{/login}">Sair</a>
+        </div>
+    </div>
+
+    <div class="header-actions" th:if="${session.usuarioLogado == null}">
+        <a th:href="@{/login}" class="btn-perfil">Entrar</a>
+        <a th:href="@{/usuarios/cadastro}" class="btn-perfil" style="background-color: transparent;">Criar Conta</a>
+    </div>
+</header>
+
+<div class="container">
+
+        <div class="container">
+            <h2>Catálogo Disponível</h2>
+            <div class="grid">
+                <div class="card" th:each="jogo : ${jogos}"
+                     th:classappend="${nivelUsuario >= jogo.nivel().ordinal()} ? '' : 'game-locked'"
+                     th:style="'background-image: url(' + (${jogo.urlCapa()} != null and !${jogo.urlCapa().isEmpty()} ? ${jogo.urlCapa()} : 'https://i.imgur.com/9PXYFqG.png') + ');'">
+
+                    <div class="game-title" th:text="${jogo.nome()}">Nome</div>
+                    <div class="game-desc" th:text="${jogo.descricao()}">Descrição...</div>
+                    <div><span class="badge" th:text="${jogo.nivel()}">NIVEL</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(jogos)}">
+            Nenhum jogo cadastrado no sistema ainda.
+        </div>
+</div>
+<script>
+    function toggleDropdown() {
+        document.getElementById("dropdownMenu").classList.toggle("show-dropdown");
+    }
+    // Fecha o dropdown se clicar fora dele
+    window.onclick = function(event) {
+        if (!event.target.closest('.user-menu')) {
+            var dropdown = document.getElementById("dropdownMenu");
+            if (dropdown.classList.contains('show-dropdown')) {
+                dropdown.classList.remove('show-dropdown');
+            }
+        }
+    }
+</script>
+</body>
+</html>

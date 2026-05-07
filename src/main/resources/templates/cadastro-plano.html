@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>VaporPass - Cadastrar Plano</title>
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+<body>
+<header>
+    <div class="logo">VAPORPASS</div>
+    <div class="header-actions">
+        <a th:href="@{/usuarios/perfil}" class="btn-perfil">Voltar ao Perfil</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="form-box">
+        <h2 style="text-align: center; border: none; padding: 0;">Novo Pacote de Assinatura</h2>
+        <p style="text-align: center; color: #888; margin-bottom: 30px;">Defina um novo plano comercial para os clientes.</p>
+
+        <form th:action="@{/planos/salvar}" method="post">
+
+            <label>Recorrência de Pagamento</label>
+            <select name="tipo" required>
+                <option value="MENSAL">Mensal</option>
+                <option value="TRIMESTRAL">Trimestral</option>
+                <option value="ANUAL">Anual</option>
+            </select>
+
+            <label>Preço (R$)</label>
+            <input type="number" step="0.01" name="preco" required placeholder="Ex: 29.90">
+
+            <label>Nível de Acesso Liberado</label>
+            <select name="nivelConcedido" required>
+                <option value="BASIC">Básico</option>
+                <option value="PLUS">Plus</option>
+                <option value="PREMIUM">Premium</option>
+            </select>
+
+            <div class="form-actions" style="margin-top: 20px;">
+                <button type="submit">Salvar Plano</button>
+                <a th:href="@{/usuarios/perfil}" class="btn-cancelar">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

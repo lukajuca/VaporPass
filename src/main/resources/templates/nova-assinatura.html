@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>VaporPass - Assinar Plano</title>
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+</head>
+<body>
+<header>
+    <div class="logo"><h2><a th:href="@{/home}">VAPORPASS</a></h2></div>
+    <div class="header-actions">
+        <a th:href="@{/home}" class="btn-perfil">Voltar ao Catálogo</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="form-box">
+        <h2 style="text-align: center; border: none; padding: 0;">Assinar VaporPass</h2>
+        <p style="text-align: center; color: #888; margin-bottom: 30px;">Escolha o plano que melhor se adapta à sua jogatina.</p>
+
+        <form th:action="@{/assinaturas/salvar}" method="post">
+
+            <label>Plano Desejado</label>
+            <select name="planoId" required>
+                <option value="" disabled selected>Selecione um plano...</option>
+                <option th:each="plano : ${planos}" th:value="${plano.id()}" th:text="${plano.nivelConcedido() + ' ' + plano.tipo() + ' - R$ ' + plano.preco()}"></option>
+            </select>
+
+            <!-- Campos de Pagamento (Fictícios) -->
+            <label>Número do Cartão</label>
+            <input type="text" name="numCartao" required>
+
+            <label>Nome no Cartão</label>
+            <input type="text" name="nomeCartao" required>
+
+            <label>CVV</label>
+            <input type="text" name="cvv" required>
+
+            <label>Data de Vencimento</label>
+            <input type="date" name="dataVencimento" required>
+
+            <div class="form-actions" style="margin-top: 20px;">
+                <button type="submit">Confirmar Assinatura</button>
+                <a th:href="@{/home}" class="btn-cancelar">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
